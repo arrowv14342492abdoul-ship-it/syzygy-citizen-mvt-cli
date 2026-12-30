@@ -4,56 +4,60 @@
 [![npm version](https://img.shields.io/npm/v/%40syzygy-pqc%2Fcitizen-mvt-cli?color=06b6d4&label=npm)](https://www.npmjs.com/package/@syzygy-pqc/citizen-mvt-cli)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-10b981.svg)](./LICENSE)
 [![Node.js >=22](https://img.shields.io/badge/node-%3E%3D22-3b82f6.svg)](https://nodejs.org)
-[![Commercial Pro & x402](https://img.shields.io/badge/SYZYGY%20Pro%20%26%20x402-syzygy--pqc.eu-8b5cf6.svg)](https://syzygy-pqc.eu/?dealroom=commercial&pkg=citizen-mvt-cli&cliff=cnsa2-cra-nis2-jan1&sku=syzygy-sentinel-uhnw)
+[![Zero Telemetry](https://img.shields.io/badge/Telemetry-0%25%20Offline-10b981.svg)](./SECURITY.md)
 <!-- SYZYGY_W87_BADGES_END -->
 
-**Free Open-Core Zero-Telemetry Local Citizen MVT & Stalkerware CLI Verifier (Tier 0 · €0 · Apache-2.0)**
+**Free Open-Core Zero-Telemetry Local Citizen Mobile Forensic & Stalkerware CLI Verifier (`v1.1.0` · €0 Forever · Apache-2.0 · Zero Runtime Dependencies)**
 
 Operated under a **100% Lawful Victim-Consented Defensive Charter** by:
 - **Standalone EU Entity:** `Syzygy Holdings B.V.` (Netherlands · EU GDPR Art. 17 / EU DSA Art. 16 & 22 / EU eIDAS 2.0)
-- **Standalone US Entity:** `Syzygy Defense, Inc.` (United States · US TAKE IT DOWN Act S.146 live May 19, 2026 / US FRE 902(14))
+- **Standalone US Entity:** `Syzygy Defense, Inc.` (United States · US TAKE IT DOWN Act S.146 / `47 U.S.C. § 223a` live May 19, 2026 / US FRE 902(14))
 
-## Privacy & Safety Guarantees
-1. **100% Offline & Zero Telemetry:** Zero outbound network calls, zero cloud uploads, zero external npm runtime dependencies. Every analysis runs purely on local files using Node built-in modules (`node:fs`, `node:path`, `node:crypto`).
-2. **Dual-OS 2025–2026 Threat Coverage:**
-   - **iOS (`sysdiagnose`, `Shutdown.log`, `DataUsage.sqlite` JSON, `sms.db`/`BlastDoor`, `lockdownd`, `CrashReporter`):** Detects `Paragon Graphite / BIGPRETZEL`, `DarkSword iOS 18/26 Data-Only Chain`, `Coruna`, `CVE-2025-55177 WhatsApp Zero-Click`, `iOS 26 Shutdown.log Overwrite`, `NSO Pegasus`, `Operation Triangulation`, and `Intellexa Predator`.
-   - **Android (`AndroidQF` JSON, `dumpsys`, `pm list packages`, User-CA certs):** Detects `NoviSpy Android` and **36 cataloged Android stalkerware families (33+)** plus behavioral AccessibilityService / DeviceAdmin / NotificationListener / User-CA MITM / Hidden-Launcher heuristics.
-3. **Mandatory `SILENT-SHELTER` Safety Guard:** Whenever stalkerware is detected, the CLI **NEVER** instructs or executes automatic uninstallation (`silentShelterHold: true`, `autoDeleteBlocked: true`). Deleting stalkerware immediately can alert an abusive partner and escalate physical risk. Instead, it displays a trauma-informed safety banner, 24/7 confidential helplines, and local `SHA-512 || SHA3-512` evidence hashes for `FRE 902(14)` / `EU eIDAS 2.0`.
-4. **Offline Statutory Notice Templates:** Generates ready-to-file templates for:
-   - **US TAKE IT DOWN Act (`S.146`, Pub. L. 119-12 — FTC Sec. 3 48-Hr Enforcement Live May 19, 2026)**
-   - **EU GDPR Art. 17 & EU Digital Services Act (DSA) Art. 16**
+## Real Offline Forensic Capabilities (`v1.1.0`, True `deps=0`)
 
-## Usage
+1. **100% Offline & Zero Telemetry:** Zero outbound network calls, zero cloud uploads, and **0 external runtime npm dependencies** — strictly Node.js 22+ built-ins (`node:fs`, `node:path`, `node:crypto`, `node:sqlite`).
+2. **Recursive Backup & SQLite Forensic Scanning:**
+   - **Extracted Directories & Single Files:** Recursively scans extracted iOS backups, `sysdiagnose_*` folders, or `AndroidQF` exports cleanly (zero `EISDIR` crashes) with per-file provenance (`sourceFile`).
+   - **Node 22 Built-In `node:sqlite` Reader:** Opens real binary SQLite databases (`DataUsage.sqlite`, `sms.db`, `Manifest.db`, `netusage.sqlite`) strictly **read-only** to inspect process/SMS/file tables.
+   - **Real iOS `Shutdown.log` Parser:** Parses actual `SIGTERM: <epoch>` and `Client: <path>` lines to detect backwards timestamp regressions and suspicious `/private/var/tmp/` or `/exec/bh` lingering clients.
+   - **Amnesty MVT STIX 2.1 Loader (`--iocs <file.stix2>`):** Loads official STIX 2.1 JSON indicator bundles offline alongside verified built-in Amnesty Tech / Citizen Lab indicators (including `app-analytics-services.com`).
+3. **Low-False-Positive Behavioral Correlation:**
+   - Per-package Android `dumpsys` / `AndroidQF` correlation explicitly excludes stock system & MDM packages (`com.google.android.marvin.talkback`, `com.google.android.apps.adm`, Intune/Jamf).
+   - Corporate VPN/MDM/dev proxy CA certificates are classified as `INFO_CORPORATE_CA` — never triggering domestic-abuse alerts.
+   - Tightened Operation Triangulation & Coruna rules eliminate benign `BackupAgent` and city-name false positives.
+4. **Mandatory `SILENT-SHELTER` Survivor Safety Guard (Zero Victim Upsell):**
+   - Whenever stalkerware is detected, the CLI **NEVER** instructs or executes automatic uninstallation (`silentShelterHold: true`, `autoDeleteBlocked: true`), **NEVER** displays commercial upsells or pricing banners to a survivor in crisis (`suppressCommercialUpsell: true`), and provides 24/7 confidential domestic-violence helplines + local `SHA-512 || SHA3-512` evidence hashes.
+5. **OASIS SARIF 2.1.0, CycloneDX 1.6 CBOM, GitHub Action (`action.yml`) & Offline Statutory Notice Templates (`US 47 U.S.C. § 223a` / `EU GDPR Art. 17 + DSA Art. 16`).**
+
+## Installation & Usage (`yarn` / `node` Only)
 
 ```bash
-# Scan a local iOS sysdiagnose / Shutdown.log or AndroidQF / dumpsys export
-yarn tsx packages/syzygy-citizen-mvt-cli/src/cli.ts scan ./my-export.json
+yarn add @syzygy-pqc/citizen-mvt-cli
+
+# Scan a single export, Shutdown.log, binary SQLite DB, or full extracted backup directory
+yarn syzygy-citizen-mvt scan ./my-sysdiagnose-dir --iocs ./amnesty-pegasus.stix2
+yarn syzygy-citizen-mvt scan ./DataUsage.sqlite --platform=ios --sarif out.sarif --cbom out.cdx.json
 
 # Output machine-readable JSON
-yarn tsx packages/syzygy-citizen-mvt-cli/src/cli.ts scan ./shutdown.log --json
+yarn syzygy-citizen-mvt scan ./Shutdown.log --json
 
-# Generate offline statutory notice templates
-yarn tsx packages/syzygy-citizen-mvt-cli/src/cli.ts notice --jurisdiction us --name "Jane Doe" --platform "ExampleHost"
-yarn tsx packages/syzygy-citizen-mvt-cli/src/cli.ts notice --jurisdiction eu --name "Jane Doe" --platform "ExampleBroker"
+# Generate offline statutory removal notices (--flag=value or --flag value)
+yarn syzygy-citizen-mvt notice --jurisdiction=us --name "Jane Doe" --platform "ExampleHost"
+yarn syzygy-citizen-mvt notice --jurisdiction=eu --name "Jane Doe" --platform "ExampleBroker"
 
-# Run built-in offline verification self-test
-yarn tsx packages/syzygy-citizen-mvt-cli/src/cli.ts self-test
+# Run built-in offline verification self-test & Node 22 test suite
+yarn syzygy-citizen-mvt selftest
+node --test test/verifier.test.mjs
 ```
 
-<!-- SYZYGY_W87_PLG_START -->
+### Exit Codes
+- `0`: Clean (no actionable spyware/stalkerware indicators detected; `INFO_CORPORATE_CA` notes do not fail exit code).
+- `2`: Actionable spyware, stalkerware (`SILENT-SHELTER` hold), or anti-forensic tamper indicators detected.
+- `1`: Malformed CLI arguments, missing path, or invalid STIX 2.1 JSON.
+
 ---
 
-## Commercial Pro, Enterprise Fleet & Autonomous `x402` API
+## Citizen Safety & Institutional Licensing
 
-This CLI is **€0 Forever (Apache-2.0)** for local and CI/CD verification. Need continuous multi-cluster automation, offline FIPS 204 ML-DSA-87 compliance certificates (`.syzygy-lic.json`), or pay-per-call AI agent verification?
-
-| Tier | Deployment & Capabilities | Pricing | Action |
-| :--- | :--- | :--- | :--- |
-| **Apache-2.0 Open-Core** | Local CLI, GitHub Actions, SARIF / CycloneDX CBOM | **€0 Forever** | `yarn add @syzygy-pqc/citizen-mvt-cli` |
-| **Pro Starter (Self-Serve Card / SEPA)** | 14-day business-email trial or instant `.syzygy-lic.json` ML-DSA-87 license (`--license`) | **From €0 Citizens / Pro Fleet** | [Start Pro / 14d Trial](https://syzygy-pqc.eu/?dealroom=commercial&pkg=citizen-mvt-cli&cliff=cnsa2-cra-nis2-jan1&sku=syzygy-sentinel-uhnw) |
-| **Enterprise Suite (`SYZ-SENTINEL-360 Executive`)** | Multi-cluster SLA, DORA Art. 28 exit escrow, PEPPOL BIS 3.0 PO / SEPA Instant (-1% rebate) | **Fixed-Firm Commercial** | [Commercial Deal-Room](https://syzygy-pqc.eu/?dealroom=commercial&pkg=citizen-mvt-cli&cliff=cnsa2-cra-nis2-jan1&sku=syzygy-sentinel-uhnw) |
-| **Autonomous `x402` v2 API** | Pay-per-call Base Mainnet EURC/USDC or prepaid credits (`POST /api/x402/invoke/dual-pqc-sign`) | **Micro-metered** | [`dual-pqc-sign`](https://syzygy-pqc.eu/api/x402/invoke/dual-pqc-sign) |
-
-- **Offline License Verification:** Pass `--license ./org.syzygy-lic.json` (or `SYZYGY_LICENSE`) for offline FIPS 204 ML-DSA-87 attestation badges in CI logs.
-- **Sovereign Portal & Security Contact:** [https://syzygy-pqc.eu](https://syzygy-pqc.eu/?dealroom=commercial) · `security@syzygy-pqc.eu` · Maintained by **Syzygy Holdings B.V.** (Netherlands · Standalone EU Entity).
-<!-- SYZYGY_W87_PLG_END -->
+- **Citizens, Journalists & Domestic-Violence Shelters:** **€0 Forever (Apache-2.0)** — no registration, no telemetry, and zero commercial upsell banners during safety scans.
+- **Enterprise / Institutional Fleet Support (`SYZ-SENTINEL-360`):** Organizations seeking managed multi-fleet attestation may optionally pass `--license ./org.syzygy-lic.json` (or `SYZYGY_LICENSE`) in CI pipelines or visit [https://syzygy-pqc.eu/?dealroom=commercial&pkg=citizen-mvt-cli](https://syzygy-pqc.eu/?dealroom=commercial&pkg=citizen-mvt-cli) · `security@syzygy-pqc.eu`.

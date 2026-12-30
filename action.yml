@@ -1,0 +1,65 @@
+name: 'SYZYGY Citizen MVT & Stalkerware Offline Verifier'
+description: 'Zero-dependency, 100% offline Apache-2.0 mobile forensic verifier (iOS Shutdown.log, node:sqlite, AndroidQF, Amnesty STIX 2.1, SILENT-SHELTER guard, SARIF 2.1.0 & CycloneDX 1.6).'
+author: 'Syzygy Holdings B.V.'
+branding:
+  icon: 'shield'
+  color: 'green'
+
+inputs:
+  target:
+    description: 'Local file or extracted iOS backup / sysdiagnose / AndroidQF directory to scan (omit to run offline selftest)'
+    required: false
+    default: ''
+  platform:
+    description: 'Platform hint: auto | ios | android'
+    required: false
+    default: 'auto'
+  iocs:
+    description: 'Optional local path to an Amnesty MVT STIX 2.1 JSON indicator bundle'
+    required: false
+    default: ''
+  sarif-out:
+    description: 'Optional path to write OASIS SARIF 2.1.0 report'
+    required: false
+    default: ''
+  cbom-out:
+    description: 'Optional path to write OWASP CycloneDX 1.6 CBOM report'
+    required: false
+    default: ''
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Run @syzygy-pqc/citizen-mvt-cli (Zero-Dependency Offline Scan)
+      shell: bash
+      env:
+        INPUT_TARGET: ${{ inputs.target }}
+        INPUT_PLATFORM: ${{ inputs.platform }}
+        INPUT_IOCS: ${{ inputs.iocs }}
+        INPUT_SARIF: ${{ inputs.sarif-out }}
+        INPUT_CBOM: ${{ inputs.cbom-out }}
+      run: |
+        set -uo pipefail
+        EXIT_CODE=0
+        if [ -z "$INPUT_TARGET" ]; then
+          node "${{ github.action_path }}/bin/syzygy-citizen-mvt.mjs" selftest || EXIT_CODE=$?
+        else
+          ARGS=(scan "$INPUT_TARGET" --platform "$INPUT_PLATFORM")
+          [ -n "$INPUT_IOCS" ] && ARGS+=(--iocs "$INPUT_IOCS")
+          [ -n "$INPUT_SARIF" ] && ARGS+=(--sarif "$INPUT_SARIF")
+          [ -n "$INPUT_CBOM" ] && ARGS+=(--cbom "$INPUT_CBOM")
+          node "${{ github.action_path }}/bin/syzygy-citizen-mvt.mjs" "${ARGS[@]}" || EXIT_CODE=$?
+        fi
+        if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+          STATUS="CLEAN"
+          [ "$EXIT_CODE" -eq 2 ] && STATUS="INDICATORS DETECTED (EXIT 2)"
+          [ "$EXIT_CODE" -eq 1 ] && STATUS="CLI ERROR (EXIT 1)"
+          {
+            echo "### SYZYGY Citizen MVT Offline Audit — \`@syzygy-pqc/citizen-mvt-cli@1.1.0\`"
+            echo ""
+            echo "| Verdict | Platform | Runtime Deps | Telemetry | License |"
+            echo "| :---: | :---: | :---: | :---: | :---: |"
+            echo "| **${STATUS}** | \`${INPUT_PLATFORM}\` | 0 (\`node:sqlite\`) | 0 (100% Offline) | Apache-2.0 |"
+          } >> "$GITHUB_STEP_SUMMARY"
+        fi
+        exit "$EXIT_CODE"
