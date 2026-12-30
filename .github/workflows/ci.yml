@@ -1,0 +1,41 @@
+name: CI — @syzygy-pqc/citizen-mvt-cli
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          registry-url: 'https://registry.npmjs.org'
+      - name: Run 38-test zero-dependency Node 22 forensic & false-positive test suite
+        run: node --test test/verifier.test.mjs
+      - name: Run offline CLI selftest
+        run: node bin/syzygy-citizen-mvt.mjs selftest
+      - name: Verify clean npm pack dry-run
+        run: npm pack --dry-run
+      - name: Publish with npm Sigstore provenance (on GitHub Release)
+        if: github.event_name == 'release'
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "$NODE_AUTH_TOKEN" ]; then
+            echo "NPM_TOKEN not set; skipping publish."
+            exit 0
+          fi
+          npm publish --provenance --access public
