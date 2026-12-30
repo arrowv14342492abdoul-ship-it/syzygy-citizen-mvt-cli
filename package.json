@@ -1,0 +1,57 @@
+{
+  "name": "@syzygy-pqc/citizen-mvt-cli",
+  "version": "1.0.0",
+  "description": "Free Open-Core (Apache-2.0) Offline Citizen Mobile Forensic & Stalkerware Verifier (iOS 26 sysdiagnose, AndroidQF, 33+ stalkerware families, SILENT-SHELTER guard & offline US S.146 / EU GDPR Art. 17 notices) — Zero Telemetry, Zero Runtime Dependencies.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "author": "Syzygy Holdings B.V. (Standalone EU Entity)",
+  "homepage": "https://syzygy-pqc.eu/?dealroom=commercial&pkg=citizen-mvt-cli",
+  "bugs": {
+    "url": "https://github.com/arrowv14342492abdoul-ship-it/syzygy-citizen-mvt-cli/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arrowv14342492abdoul-ship-it/syzygy-citizen-mvt-cli.git"
+  },
+  "bin": {
+    "syzygy-citizen-mvt": "bin/syzygy-citizen-mvt.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/index.mjs",
+    "src/verifier.mjs",
+    "LICENSE",
+    "NOTICE",
+    "README.md",
+    "SECURITY.md"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/verifier.test.mjs",
+    "selftest": "node bin/syzygy-citizen-mvt.mjs selftest",
+    "self-test": "node bin/syzygy-citizen-mvt.mjs self-test"
+  },
+  "keywords": [
+    "mvt",
+    "stalkerware",
+    "spyware",
+    "ios-forensics",
+    "android-forensics",
+    "citizen-defense",
+    "silent-shelter",
+    "offline-security",
+    "zero-telemetry",
+    "post-quantum",
+    "gdpr",
+    "take-it-down-act"
+  ],
+  "dependencies": {},
+  "publishConfig": {
+    "access": "public"
+  }
+}
